@@ -1,34 +1,77 @@
-package com.fic.mobile_app_base_compose
+package com.fic.mobile_app_base_compose.ui.screens.home
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.fic.mobile_app_base_compose.ui.screens.home.HomeScreen
-import com.fic.mobile_app_base_compose.ui.theme.MobileappbasecomposeTheme
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
-class MainActivity : ComponentActivity() {
+@Composable
+fun HomeScreen() {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(20.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
 
-        enableEdgeToEdge()
+        Text(
+            text = "Bienvenido",
+            fontSize = 32.sp,
+            color = Color.Blue,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
 
-        setContent {
+        Spacer(modifier = Modifier.height(20.dp))
 
-            MobileappbasecomposeTheme {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
 
-                Scaffold(
-                    modifier = Modifier.fillMaxSize()
-                ) {
+            Icon(
+                imageVector = Icons.Default.Home,
+                contentDescription = "Home Icon"
+            )
 
-                    HomeScreen()
+            Spacer(modifier = Modifier.height(10.dp))
 
-                }
-            }
+            Text(
+                text = "Pantalla principal",
+                style = MaterialTheme.typography.bodyLarge
+            )
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Text(
+            text = "Esta es la pantalla principal de la aplicación",
+            style = MaterialTheme.typography.bodyLarge
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Button(
+            onClick = { },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "Continuar")
         }
     }
 }
