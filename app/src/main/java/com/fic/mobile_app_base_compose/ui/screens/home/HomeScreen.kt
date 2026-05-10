@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fic.mobile_app_base_compose.R
 
@@ -85,6 +87,27 @@ fun HomeScreen() {
             )
         )
 
+        InfoField(
+            label = "Correo",
+            value = "alexis@email.com"
+        )
+
+        InfoField(
+            label = "Teléfono",
+            value = "6671234567"
+        )
+
+        InfoField(
+            label = "Ubicación",
+            value = "Culiacán, Sinaloa"
+        )
+
+        Spacer(
+            modifier = Modifier.height(
+                dimensionResource(id = R.dimen.space_large)
+            )
+        )
+
         Button(
             onClick = { },
             modifier = Modifier.fillMaxWidth()
@@ -94,5 +117,25 @@ fun HomeScreen() {
                 text = stringResource(id = R.string.continue_button)
             )
         }
+    }
+}
+
+@Composable
+fun InfoField(label: String, value: String) {
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(8.dp)
+    ) {
+
+        Text(
+            text = label,
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            text = value
+        )
     }
 }
