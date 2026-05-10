@@ -1,3 +1,15 @@
 <resources>
-    <string name="app_name">mobile-app-base-compose</string>
+    <string name="app_name">Mobile App Base Compose</string>
+
+    <string name="welcome_title">Bienvenido</string>
+
+    <string name="home_icon_description">Home Icon</string>
+
+    <string name="home_label">Pantalla principal</string>
+
+    <string name="home_description">
+        Esta es la pantalla principal de la aplicación
+    </string>
+
+    <string name="continue_button">Continuar</string>
 </resources>
